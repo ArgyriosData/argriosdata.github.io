@@ -53,28 +53,52 @@
       margin: 0 auto;
     }
 
-    /* Navigation */
+    /* Header and navigation */
 
-    .nav-wrap {
+    .header-wrap {
       position: fixed;
       top: 20px;
-      right: 38px;
+      left: 0;
+      right: 0;
       z-index: 100;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      width: min(var(--max-width), calc(100% - 64px));
+      margin: 0 auto;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.09em;
+      line-height: 1;
+      pointer-events: auto;
+      transition: color 0.2s ease;
+    }
+
+    .brand:hover {
+      color: var(--accent);
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 25px;
-      padding: 12px 22px;
+      gap: 23px;
+      padding: 12px 21px;
       border: 1px solid rgba(220, 225, 217, 0.8);
       border-radius: 50px;
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 5px 25px rgba(30, 40, 30, 0.045);
+      pointer-events: auto;
     }
 
     nav a {
@@ -92,25 +116,15 @@
     /* Hero */
 
     .hero {
-      min-height: 570px;
+      min-height: 590px;
       display: flex;
       align-items: center;
-      padding: 150px 0 105px;
+      padding: 155px 0 110px;
     }
 
     .hero-content {
-      width: 100%;
-    }
-
-    .brand {
-      display: inline-block;
-      margin-bottom: 39px;
-      color: var(--text);
-      font-family: "Manrope", sans-serif;
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -0.09em;
-      line-height: 1;
+      width: min(790px, calc(100% - 64px));
+      margin: 0 auto;
     }
 
     .eyebrow {
@@ -129,7 +143,7 @@
     }
 
     h1 {
-      max-width: 850px;
+      max-width: 790px;
       font-size: clamp(44px, 7vw, 76px);
       font-weight: 600;
       line-height: 1.12;
@@ -385,8 +399,8 @@
     /* Responsive */
 
     @media (max-width: 900px) {
-      .nav-wrap {
-        right: 20px;
+      .header-inner {
+        width: calc(100% - 40px);
       }
 
       nav {
@@ -401,20 +415,26 @@
 
     @media (max-width: 700px) {
       .container {
-        width: min(100% - 40px, var(--max-width));
+        width: calc(100% - 40px);
       }
 
-      .nav-wrap {
+      .header-wrap {
         top: 12px;
-        right: 10px;
-        left: 10px;
-        justify-content: flex-end;
+      }
+
+      .header-inner {
+        width: calc(100% - 24px);
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 21px;
       }
 
       nav {
-        max-width: 100%;
         gap: 12px;
         padding: 10px 13px;
+        max-width: calc(100% - 55px);
         overflow-x: auto;
         scrollbar-width: none;
       }
@@ -429,12 +449,11 @@
 
       .hero {
         min-height: 490px;
-        padding: 125px 0 85px;
+        padding: 135px 0 85px;
       }
 
-      .brand {
-        font-size: 23px;
-        margin-bottom: 32px;
+      .hero-content {
+        width: calc(100% - 40px);
       }
 
       h1 {
@@ -476,24 +495,27 @@
 
 <body>
 
-  <!-- Fixed navigation -->
-  <div class="nav-wrap">
-    <nav aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#background">Background</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#connect">Connect</a>
-    </nav>
+  <!-- Fixed header -->
+  <div class="header-wrap">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Back to top">AG.</a>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#background">Background</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#connect">Connect</a>
+      </nav>
+    </div>
   </div>
 
   <main id="top">
 
     <!-- Hero -->
     <header class="hero">
-      <div class="container hero-content">
-        <a class="brand" href="#top" aria-label="Back to top">AG</a>
+      <div class="hero-content">
         <p class="eyebrow">Data Science · Product Analytics · Machine Learning</p>
         <h1>Turning data into meaningful product insights.</h1>
       </div>
