@@ -69,8 +69,8 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 30px;
-      padding: 11px 25px;
+      gap: 29px;
+      padding: 10px 19px 10px 12px;
       border: 1px solid rgba(220, 225, 217, 0.8);
       border-radius: 50px;
       background: rgba(255, 255, 255, 0.78);
@@ -79,7 +79,29 @@
       box-shadow: 0 5px 25px rgba(30, 40, 30, 0.045);
     }
 
-    nav a {
+    .nav-brand {
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-brand:hover {
+      background: #3f6149;
+      transform: translateY(-1px);
+    }
+
+    nav a:not(.nav-brand) {
       color: #555d54;
       font-size: 13px;
       font-weight: 500;
@@ -87,7 +109,7 @@
       white-space: nowrap;
     }
 
-    nav a:hover {
+    nav a:not(.nav-brand):hover {
       color: var(--accent);
     }
 
@@ -172,6 +194,97 @@
       margin-bottom: 0;
     }
 
+    /* Experience */
+
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 35px;
+      padding-bottom: 38px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .experience-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .experience-date {
+      color: var(--muted);
+      font-size: 14px;
+      padding-top: 4px;
+    }
+
+    .experience-role {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      margin: 3px 0 14px;
+    }
+
+    .experience-description {
+      color: #596057;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .experience-description ul {
+      padding-left: 19px;
+      margin-top: 12px;
+    }
+
+    .experience-description li {
+      padding-left: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* Education */
+
+    .education-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .education-item {
+      padding: 23px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .education-item h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .education-item p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 9px 15px;
+      background: var(--soft);
+      border: 1px solid #e1e8df;
+      border-radius: 6px;
+      color: #47574a;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
     /* Projects */
 
     .projects-grid {
@@ -249,97 +362,6 @@
       text-decoration: underline;
     }
 
-    /* Experience */
-
-    .experience-list {
-      display: flex;
-      flex-direction: column;
-      gap: 38px;
-    }
-
-    .experience-item {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 35px;
-      padding-bottom: 38px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .experience-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .experience-date {
-      color: var(--muted);
-      font-size: 14px;
-      padding-top: 4px;
-    }
-
-    .experience-role {
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 600;
-      margin: 3px 0 14px;
-    }
-
-    .experience-description {
-      color: #596057;
-      font-size: 16px;
-      line-height: 1.8;
-    }
-
-    .experience-description ul {
-      padding-left: 19px;
-      margin-top: 12px;
-    }
-
-    .experience-description li {
-      padding-left: 4px;
-      margin-bottom: 8px;
-    }
-
-    /* Skills */
-
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .skill {
-      padding: 9px 15px;
-      background: var(--soft);
-      border: 1px solid #e1e8df;
-      border-radius: 6px;
-      color: #47574a;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    /* Education */
-
-    .education-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-    }
-
-    .education-item {
-      padding: 23px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .education-item h3 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .education-item p {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
     /* Connect */
 
     .connect-content {
@@ -384,11 +406,17 @@
       nav {
         width: 100%;
         justify-content: center;
-        gap: 17px;
-        padding: 12px 13px;
+        gap: 13px;
+        padding: 9px 11px;
       }
 
-      nav a {
+      .nav-brand {
+        width: 31px;
+        height: 31px;
+        font-size: 12px;
+      }
+
+      nav a:not(.nav-brand) {
         font-size: 11px;
       }
 
@@ -409,14 +437,6 @@
         font-size: 17px;
       }
 
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-card {
-        min-height: 0;
-      }
-
       .experience-item {
         grid-template-columns: 1fr;
         gap: 8px;
@@ -427,6 +447,14 @@
         gap: 5px;
       }
 
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 0;
+      }
+
       .connect-content {
         gap: 18px 24px;
       }
@@ -434,10 +462,10 @@
 
     @media (max-width: 390px) {
       nav {
-        gap: 12px;
+        gap: 9px;
       }
 
-      nav a {
+      nav a:not(.nav-brand) {
         font-size: 10px;
       }
     }
@@ -448,15 +476,17 @@
 
   <div class="nav-wrap">
     <nav aria-label="Main navigation">
+      <a class="nav-brand" href="#top" aria-label="Back to top">AG</a>
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#background">Background</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#connect">Connect</a>
     </nav>
   </div>
 
-  <main>
+  <main id="top">
 
     <!-- Hero -->
     <header class="hero">
@@ -501,6 +531,140 @@
             where analytics and machine learning can help improve user
             experiences and product performance.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Professional background</p>
+          <h2>Experience</h2>
+        </div>
+
+        <div class="experience-list">
+
+          <div class="experience-item">
+            <div class="experience-date">Feb 2022 – Jun 2026</div>
+            <div>
+              <h3>Fumb Games</h3>
+              <p class="experience-role">Data Scientist · Remote, UK</p>
+              <div class="experience-description">
+                <ul>
+                  <li>
+                    Developed machine learning models for player segmentation,
+                    propensity scoring and behavioural anomaly detection to
+                    support marketing performance and identify unusual player patterns.
+                  </li>
+                  <li>
+                    Built automated KPI dashboards and analytics pipelines
+                    using Python and BigQuery to monitor retention, engagement,
+                    monetisation and live game performance.
+                  </li>
+                  <li>
+                    Developed interactive Streamlit applications to make
+                    analytical data and internal insights more accessible.
+                  </li>
+                  <li>
+                    Performed statistical analyses supporting A/B testing,
+                    feature engineering, player retention and revenue
+                    optimisation in collaboration with product and marketing teams.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-date">May 2022 – Dec 2022</div>
+            <div>
+              <h3>Carma Project</h3>
+              <p class="experience-role">Data Scientist · Remote, USA</p>
+              <div class="experience-description">
+                <ul>
+                  <li>
+                    Developed interactive geospatial visualisations using
+                    Python and Folium.
+                  </li>
+                  <li>
+                    Built regression models predicting spotting probabilities.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="background">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Academic background</p>
+          <h2>Education</h2>
+        </div>
+
+        <div class="education-list">
+
+          <div class="education-item">
+            <h3>PhD in Physics</h3>
+            <p>University of Surrey</p>
+          </div>
+
+          <div class="education-item">
+            <h3>BSc in Physics</h3>
+            <p>Aristotle University of Thessaloniki</p>
+          </div>
+
+          <div class="education-item">
+            <h3>BA in Photography</h3>
+            <p>Open College of the Arts</p>
+          </div>
+
+          <div class="education-item">
+            <h3>PgCert in Therapeutic Photography</h3>
+            <p>Robert Gordon University</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Tools & methods</p>
+          <h2>Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <span class="skill">Python</span>
+          <span class="skill">SQL</span>
+          <span class="skill">Pandas</span>
+          <span class="skill">NumPy</span>
+          <span class="skill">Scikit-learn</span>
+          <span class="skill">Random Forest</span>
+          <span class="skill">KNN</span>
+          <span class="skill">Regression</span>
+          <span class="skill">Classification</span>
+          <span class="skill">SHAP</span>
+          <span class="skill">Statistical Analysis</span>
+          <span class="skill">A/B Testing</span>
+          <span class="skill">Hypothesis Testing</span>
+          <span class="skill">EconML</span>
+          <span class="skill">DuckDB</span>
+          <span class="skill">dbt</span>
+          <span class="skill">Apache Airflow</span>
+          <span class="skill">BigQuery</span>
+          <span class="skill">Streamlit</span>
+          <span class="skill">Matplotlib</span>
+          <span class="skill">Seaborn</span>
+          <span class="skill">Product Analytics</span>
+          <span class="skill">Data Engineering</span>
         </div>
       </div>
     </section>
@@ -619,140 +783,6 @@
           Explore more on
           <a href="https://github.com/ArgyriosData" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </p>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-label">Professional background</p>
-          <h2>Experience</h2>
-        </div>
-
-        <div class="experience-list">
-
-          <div class="experience-item">
-            <div class="experience-date">Feb 2022 – Jun 2026</div>
-            <div>
-              <h3>Fumb Games</h3>
-              <p class="experience-role">Data Scientist · Remote, UK</p>
-              <div class="experience-description">
-                <ul>
-                  <li>
-                    Developed machine learning models for player segmentation,
-                    propensity scoring and behavioural anomaly detection to
-                    support marketing performance and identify unusual player patterns.
-                  </li>
-                  <li>
-                    Built automated KPI dashboards and analytics pipelines
-                    using Python and BigQuery to monitor retention, engagement,
-                    monetisation and live game performance.
-                  </li>
-                  <li>
-                    Developed interactive Streamlit applications to make
-                    analytical data and internal insights more accessible.
-                  </li>
-                  <li>
-                    Performed statistical analyses supporting A/B testing,
-                    feature engineering, player retention and revenue
-                    optimisation in collaboration with product and marketing teams.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="experience-item">
-            <div class="experience-date">May 2022 – Dec 2022</div>
-            <div>
-              <h3>Carma Project</h3>
-              <p class="experience-role">Data Scientist · Remote, USA</p>
-              <div class="experience-description">
-                <ul>
-                  <li>
-                    Developed interactive geospatial visualisations using
-                    Python and Folium.
-                  </li>
-                  <li>
-                    Built regression models predicting spotting probabilities.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-label">Tools & methods</p>
-          <h2>Skills</h2>
-        </div>
-
-        <div class="skills-grid">
-          <span class="skill">Python</span>
-          <span class="skill">SQL</span>
-          <span class="skill">Pandas</span>
-          <span class="skill">NumPy</span>
-          <span class="skill">Scikit-learn</span>
-          <span class="skill">Random Forest</span>
-          <span class="skill">KNN</span>
-          <span class="skill">Regression</span>
-          <span class="skill">Classification</span>
-          <span class="skill">SHAP</span>
-          <span class="skill">Statistical Analysis</span>
-          <span class="skill">A/B Testing</span>
-          <span class="skill">Hypothesis Testing</span>
-          <span class="skill">EconML</span>
-          <span class="skill">DuckDB</span>
-          <span class="skill">dbt</span>
-          <span class="skill">Apache Airflow</span>
-          <span class="skill">BigQuery</span>
-          <span class="skill">Streamlit</span>
-          <span class="skill">Matplotlib</span>
-          <span class="skill">Seaborn</span>
-          <span class="skill">Product Analytics</span>
-          <span class="skill">Data Engineering</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="background">
-      <div class="container">
-        <div class="section-heading">
-          <p class="section-label">Academic background</p>
-          <h2>Education</h2>
-        </div>
-
-        <div class="education-list">
-
-          <div class="education-item">
-            <h3>PhD in Physics</h3>
-            <p>University of Surrey</p>
-          </div>
-
-          <div class="education-item">
-            <h3>BSc in Physics</h3>
-            <p>Aristotle University of Thessaloniki</p>
-          </div>
-
-          <div class="education-item">
-            <h3>BA in Photography</h3>
-            <p>Open College of the Arts</p>
-          </div>
-
-          <div class="education-item">
-            <h3>PgCert in Therapeutic Photography</h3>
-            <p>Robert Gordon University</p>
-          </div>
-
-        </div>
       </div>
     </section>
 
