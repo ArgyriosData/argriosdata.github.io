@@ -53,24 +53,42 @@
       margin: 0 auto;
     }
 
-    /* Navigation */
+    /* Header */
 
-    .nav-wrap {
+    .header-wrap {
       position: fixed;
       top: 20px;
       left: 0;
       right: 0;
       z-index: 100;
       display: flex;
-      justify-content: center;
-      padding: 0 20px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 42px;
+      pointer-events: none;
+    }
+
+    .brand {
+      pointer-events: auto;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.09em;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+
+    .brand:hover {
+      color: var(--accent);
     }
 
     nav {
+      pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 29px;
-      padding: 10px 19px 10px 12px;
+      gap: 25px;
+      padding: 12px 22px;
       border: 1px solid rgba(220, 225, 217, 0.8);
       border-radius: 50px;
       background: rgba(255, 255, 255, 0.78);
@@ -79,37 +97,15 @@
       box-shadow: 0 5px 25px rgba(30, 40, 30, 0.045);
     }
 
-    .nav-brand {
-      width: 35px;
-      height: 35px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--accent);
-      color: white;
-      font-family: "Manrope", sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: -0.06em;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .nav-brand:hover {
-      background: #3f6149;
-      transform: translateY(-1px);
-    }
-
-    nav a:not(.nav-brand) {
+    nav a {
       color: #555d54;
       font-size: 13px;
       font-weight: 500;
-      transition: color 0.2s ease;
       white-space: nowrap;
+      transition: color 0.2s ease;
     }
 
-    nav a:not(.nav-brand):hover {
+    nav a:hover {
       color: var(--accent);
     }
 
@@ -393,31 +389,43 @@
 
     /* Responsive */
 
+    @media (max-width: 900px) {
+      .header-wrap {
+        padding: 0 22px;
+      }
+
+      nav {
+        gap: 16px;
+        padding: 11px 17px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+    }
+
     @media (max-width: 700px) {
       .container {
         width: min(100% - 40px, var(--max-width));
       }
 
-      .nav-wrap {
+      .header-wrap {
         top: 12px;
-        padding: 0 10px;
+        padding: 0 12px;
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 20px;
       }
 
       nav {
-        width: 100%;
-        justify-content: center;
-        gap: 13px;
-        padding: 9px 11px;
+        gap: 10px;
+        padding: 10px 12px;
       }
 
-      .nav-brand {
-        width: 31px;
-        height: 31px;
-        font-size: 12px;
-      }
-
-      nav a:not(.nav-brand) {
-        font-size: 11px;
+      nav a {
+        font-size: 10px;
       }
 
       .hero {
@@ -460,13 +468,20 @@
       }
     }
 
-    @media (max-width: 390px) {
-      nav {
-        gap: 9px;
+    @media (max-width: 480px) {
+      .header-wrap {
+        align-items: flex-start;
       }
 
-      nav a:not(.nav-brand) {
-        font-size: 10px;
+      nav {
+        max-width: calc(100vw - 70px);
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
       }
     }
   </style>
@@ -474,9 +489,10 @@
 
 <body>
 
-  <div class="nav-wrap">
+  <div class="header-wrap">
+    <a class="brand" href="#top" aria-label="Argyrios Georgiadis — back to top">AG</a>
+
     <nav aria-label="Main navigation">
-      <a class="nav-brand" href="#top" aria-label="Back to top">AG</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#background">Background</a>
