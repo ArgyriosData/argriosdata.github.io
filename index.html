@@ -53,38 +53,18 @@
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Navigation */
 
-    .header-wrap {
+    .nav-wrap {
       position: fixed;
       top: 20px;
-      left: 0;
-      right: 0;
+      right: 38px;
       z-index: 100;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 42px;
-      pointer-events: none;
-    }
-
-    .brand {
-      pointer-events: auto;
-      color: var(--text);
-      font-family: "Manrope", sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.09em;
-      line-height: 1;
-      transition: color 0.2s ease;
-    }
-
-    .brand:hover {
-      color: var(--accent);
+      justify-content: flex-end;
     }
 
     nav {
-      pointer-events: auto;
       display: flex;
       align-items: center;
       gap: 25px;
@@ -116,6 +96,21 @@
       display: flex;
       align-items: center;
       padding: 150px 0 105px;
+    }
+
+    .hero-content {
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-block;
+      margin-bottom: 39px;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.09em;
+      line-height: 1;
     }
 
     .eyebrow {
@@ -390,8 +385,8 @@
     /* Responsive */
 
     @media (max-width: 900px) {
-      .header-wrap {
-        padding: 0 22px;
+      .nav-wrap {
+        right: 20px;
       }
 
       nav {
@@ -409,28 +404,37 @@
         width: min(100% - 40px, var(--max-width));
       }
 
-      .header-wrap {
+      .nav-wrap {
         top: 12px;
-        padding: 0 12px;
-        gap: 12px;
-      }
-
-      .brand {
-        font-size: 20px;
+        right: 10px;
+        left: 10px;
+        justify-content: flex-end;
       }
 
       nav {
-        gap: 10px;
-        padding: 10px 12px;
+        max-width: 100%;
+        gap: 12px;
+        padding: 10px 13px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
       }
 
       nav a {
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .hero {
         min-height: 490px;
-        padding: 135px 0 85px;
+        padding: 125px 0 85px;
+      }
+
+      .brand {
+        font-size: 23px;
+        margin-bottom: 32px;
       }
 
       h1 {
@@ -467,31 +471,13 @@
         gap: 18px 24px;
       }
     }
-
-    @media (max-width: 480px) {
-      .header-wrap {
-        align-items: flex-start;
-      }
-
-      nav {
-        max-width: calc(100vw - 70px);
-        overflow-x: auto;
-        justify-content: flex-start;
-        scrollbar-width: none;
-      }
-
-      nav::-webkit-scrollbar {
-        display: none;
-      }
-    }
   </style>
 </head>
 
 <body>
 
-  <div class="header-wrap">
-    <a class="brand" href="#top" aria-label="Argyrios Georgiadis — back to top">AG</a>
-
+  <!-- Fixed navigation -->
+  <div class="nav-wrap">
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
@@ -506,7 +492,8 @@
 
     <!-- Hero -->
     <header class="hero">
-      <div class="container">
+      <div class="container hero-content">
+        <a class="brand" href="#top" aria-label="Back to top">AG</a>
         <p class="eyebrow">Data Science · Product Analytics · Machine Learning</p>
         <h1>Turning data into meaningful product insights.</h1>
       </div>
@@ -624,7 +611,6 @@
         </div>
 
         <div class="education-list">
-
           <div class="education-item">
             <h3>PhD in Physics</h3>
             <p>University of Surrey</p>
@@ -644,7 +630,6 @@
             <h3>PgCert in Therapeutic Photography</h3>
             <p>Robert Gordon University</p>
           </div>
-
         </div>
       </div>
     </section>
